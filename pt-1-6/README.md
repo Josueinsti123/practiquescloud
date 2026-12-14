@@ -76,12 +76,15 @@ practiquescloud/
     ├── assets/
     │   ├── topologia.drawio        # Font editable del diagrama
     │   ├── topologia.png           # Diagrama exportat
-    │   ├── vpc_subnets.png         # Captura: VPC, subxarxes, IGW, NAT, rutes
+    │   ├── vpc_subnets.png         # Captura: VPC (DNS) i subxarxes
+    │   ├── rutes_nat.png           # Captura: IGW, NAT Gateway i taules de rutes
     │   ├── security_group.png      # Captura: Bastion SG i Private SG
     │   ├── instances.png           # Captura: instàncies, EIPs i key pairs
     │   ├── s3_bucket.png           # Captura: bucket S3 i claus .pub
     │   ├── terraform_output.png    # Captura: terraform output
-    │   └── ssh_proxyjump.png       # Captura: setup_ssh.sh i connexions ssh
+    │   ├── setup_ssh.png           # Captura: setup_ssh.sh (idempotent) i ~/.ssh/config
+    │   ├── ssh_bastion_private1.png   # Captura: ssh bastion i ssh private-1
+    │   └── ssh_private2_private3.png  # Captura: ssh private-2/3 i prova ProxyJump
     ├── .gitignore                  # Protegeix *.pem, *.tfstate, .terraform/...
     ├── provider.tf                 # Provadors aws, tls i local (region = var.region)
     ├── variables.tf                # Variables tipades amb descripció i default
@@ -345,12 +348,20 @@ l'associació nous, i va **actualitzar** l'egress del Bastion SG amb el nou CIDR
 
 ### Captures de verificació
 
-> Les captures són la sortida real d'AWS CLI / Terraform / SSH. La meva IP pública
-> apareix emmascarada com a `XX.XXX.XXX.XX/32`.
+> Captures **reals** de pantalla d'una finestra de PowerShell amb la meva WSL (Ubuntu),
+> on s'han executat les ordres en viu (AWS CLI, Terraform i sessions SSH reals).
+> Les imatges s'han fet amb el servidor MCP
+> [screen-capture-mcp](https://github.com/kmoulder/screen-capture-mcp)
+> (`take_screenshot` amb `window_title`). La meva IP pública s'emmascara amb un `sed`
+> que es veu a la mateixa ordre.
 
-**VPC (amb DNS), subxarxes multi-AZ, IGW, NAT Gateway i taules de rutes:**
+**VPC (amb DNS actiu) i subxarxes multi-AZ:**
 
-![VPC, subxarxes, IGW, NAT i rutes](assets/vpc_subnets.png)
+![VPC i subxarxes](assets/vpc_subnets.png)
+
+**Internet Gateway, NAT Gateway i taules de rutes (amb les associacions explícites):**
+
+![IGW, NAT i rutes](assets/rutes_nat.png)
 
 **Security Groups (Bastion SG i Private SG):**
 
@@ -368,9 +379,17 @@ l'associació nous, i va **actualitzar** l'egress del Bastion SG amb el nou CIDR
 
 ![terraform output](assets/terraform_output.png)
 
-**`setup_ssh.sh` i connexions amb ProxyJump:**
+**`setup_ssh.sh`: claus a `~/.ssh` (400), execució repetida sense duplicar i bloc generat:**
 
-![setup_ssh.sh i ProxyJump](assets/ssh_proxyjump.png)
+![setup_ssh.sh](assets/setup_ssh.png)
+
+**`ssh bastion` (sense sortida a Internet) i `ssh private-1` via ProxyJump (surt per l'EIP del NAT):**
+
+![ssh bastion i private-1](assets/ssh_bastion_private1.png)
+
+**`ssh private-2` (regla `self` cap a private-3), `ssh private-3` i prova del salt amb `ssh -v`:**
+
+![ssh private-2 i private-3](assets/ssh_private2_private3.png)
 
 ---
 
@@ -382,6 +401,9 @@ l'associació nous, i va **actualitzar** l'egress del Bastion SG amb el nou CIDR
 | `./setup_ssh.sh: Permission denied` | L'script havia perdut el bit d'execució en editar-lo des de Windows | `chmod +x setup_ssh.sh` (el bit queda desat a Git) |
 | Línies en blanc acumulades a `~/.ssh/config` en re-executar l'script | En eliminar el bloc antic quedava la línia de separació | L'`awk` de l'script elimina les línies en blanc finals abans d'afegir el bloc nou |
 | Avís *post-quantum key exchange* en connectar | OpenSSH local molt recent contra el servidor d'AL2023 | Només és informatiu; no afecta la connexió |
+| `ssh bastion` → *Connection timed out* | La IP pública de la xarxa del centre va canviar i ja no coincidia amb `allowed_ip` | Tornar a aplicar amb la IP nova: `terraform apply -var="allowed_ip=$(curl -s https://checkip.amazonaws.com)/32" ...` (només canvia el Bastion SG: `0 added, 1 changed`) |
+| `terraform apply` demana `init` | S'havia esborrat `.terraform.lock.hcl` abans del commit | `terraform init` de nou |
+| screen-capture-mcp: *Screenshot failed* (error de sintaxi de PowerShell) | El servidor passava l'script amb `-Command` + `JSON.stringify`, i els salts de línia arribaven com a `\n` literal | Canviat a `-EncodedCommand` (UTF-16LE base64) a `src/index.ts` i recompilat |
 
 ---
 
