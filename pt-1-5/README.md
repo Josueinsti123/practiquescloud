@@ -233,7 +233,57 @@ terraform apply -auto-approve -var="create_s3_bucket=true"
 
 ---
 
-## 12. Bones pràctiques aplicades
+## 12. Resultat del desplegament i evidències
+
+Desplegament real a `us-east-1` amb `terraform apply -auto-approve` (compte
+`332431158925`). La infraestructura resultant és:
+
+| Recurs | ID / valor |
+|---|---|
+| VPC | `vpc-0c933b2fec5d06170` (`10.0.0.0/16`) |
+| Public Subnet 1 | `subnet-020d98495643085b8` · `10.0.0.0/24` · `us-east-1a` |
+| Public Subnet 2 | `subnet-08bff86309239726c` · `10.0.1.0/24` · `us-east-1b` |
+| Private Subnet 1 | `subnet-03811bcb378f9b287` · `10.0.2.0/24` · `us-east-1a` |
+| Private Subnet 2 | `subnet-0aa2ccb57ebf76240` · `10.0.3.0/24` · `us-east-1b` |
+| Internet Gateway | `igw-093e4560e2f665442` |
+| Taula de rutes pública | `rtb-07db10405dd739516` (`0.0.0.0/0 → IGW`) |
+| Security Group | `sg-0f0a2faebade33e22` (`practiquescloud-sg`) |
+| Bucket S3 | `practiquescloud-pt15-332431158925` |
+
+### Instàncies EC2
+
+| Nom | ID | Tipus | AZ | IP privada | IP pública |
+|---|---|---|---|---|---|
+| `practiquescloud-public-1` | `i-040a58f01d36d9e2e` | `t3.micro` | `us-east-1a` | `10.0.0.131` | `44.211.156.185` |
+| `practiquescloud-public-2` | `i-0170b1e7d915a8704` | `t3.micro` | `us-east-1b` | `10.0.1.144` | `54.226.103.38` |
+| `practiquescloud-private-1` | `i-038e8aeab158662fc` | `t3.micro` | `us-east-1a` | `10.0.2.24` | — |
+| `practiquescloud-private-2` | `i-0af80efca16e77619` | `t3.micro` | `us-east-1b` | `10.0.3.82` | — |
+
+### Captures de verificació (AWS CLI)
+
+**VPC, subxarxes, Internet Gateway i taula de rutes:**
+
+![VPC, subxarxes, IGW i taula de rutes](assets/vpc_subnets.png)
+
+**Security Group amb les 4 regles:**
+
+![Security Group](assets/security_group.png)
+
+**Instàncies EC2 públiques i privades:**
+
+![Instàncies EC2](assets/instances.png)
+
+**Bucket S3 condicional:**
+
+![Bucket S3](assets/s3_bucket.png)
+
+> Nota: a AWS Academy, una política SCP bloqueja `s3:GetBucketObjectLockConfiguration`.
+> Per això `terraform plan` pot fallar en refrescar el bucket; es pot revisar amb
+> `terraform plan -refresh=false` o verificar el bucket amb `aws s3api list-buckets`.
+
+---
+
+## 13. Bones pràctiques aplicades
 
 - **Tags:** tots els recursos porten `Project = var.project_name` (a més de `Name`),
   i el proveïdor defineix `default_tags`.
@@ -246,7 +296,7 @@ terraform apply -auto-approve -var="create_s3_bucket=true"
 
 ---
 
-## 13. Neteja
+## 14. Neteja
 
 ```bash
 terraform destroy -auto-approve
@@ -254,7 +304,7 @@ terraform destroy -auto-approve
 
 ---
 
-## 14. Autor
+## 15. Autor
 
 **Josué Córdova** — ASIX2, INS Provençana
 Mòdul OPT: Cloud Computing — Curs 2026-2027
