@@ -350,10 +350,7 @@ l'associació nous, i va **actualitzar** l'egress del Bastion SG amb el nou CIDR
 
 > Captures **reals** de pantalla d'una finestra de PowerShell amb la meva WSL (Ubuntu),
 > on s'han executat les ordres en viu (AWS CLI, Terraform i sessions SSH reals).
-> Les imatges s'han fet amb el servidor MCP
-> [screen-capture-mcp](https://github.com/kmoulder/screen-capture-mcp)
-> (`take_screenshot` amb `window_title`). La meva IP pública s'emmascara amb un `sed`
-> que es veu a la mateixa ordre.
+> La meva IP pública s'emmascara amb un `sed` que es veu a la mateixa ordre.
 
 **VPC (amb DNS actiu) i subxarxes multi-AZ:**
 
@@ -403,8 +400,6 @@ l'associació nous, i va **actualitzar** l'egress del Bastion SG amb el nou CIDR
 | Avís *post-quantum key exchange* en connectar | OpenSSH local molt recent contra el servidor d'AL2023 | Només és informatiu; no afecta la connexió |
 | `ssh bastion` → *Connection timed out* | La IP pública de la xarxa del centre va canviar i ja no coincidia amb `allowed_ip` | Tornar a aplicar amb la IP nova: `terraform apply -var="allowed_ip=$(curl -s https://checkip.amazonaws.com)/32" ...` (només canvia el Bastion SG: `0 added, 1 changed`) |
 | `terraform apply` demana `init` | S'havia esborrat `.terraform.lock.hcl` abans del commit | `terraform init` de nou |
-| screen-capture-mcp: *Screenshot failed* (error de sintaxi de PowerShell) | El servidor passava l'script amb `-Command` + `JSON.stringify`, i els salts de línia arribaven com a `\n` literal | Canviat a `-EncodedCommand` (UTF-16LE base64) a `src/index.ts` i recompilat |
-
 ---
 
 ## 14. Bones pràctiques aplicades
