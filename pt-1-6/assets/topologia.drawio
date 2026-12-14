@@ -1,0 +1,139 @@
+<mxfile host="drawio" type="device">
+  <diagram id="pt1-6" name="Pt1.6">
+    <mxGraphModel dx="1600" dy="1000" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1620" pageHeight="960" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <mxCell id="title" value="Pt1.6 — VPC 10.0.0.0/16 · Bastion Host (EIP) + NAT Gateway · N instàncies privades multi-AZ · accés SSH amb ProxyJump · claus 1+N · bucket S3 privat · Terraform" style="text;html=1;align=left;verticalAlign=middle;fontSize=12;fontColor=#545B64;" vertex="1" parent="1">
+          <mxGeometry x="40" y="12" width="1300" height="20" as="geometry" />
+        </mxCell>
+
+        <!-- Màquina local -->
+        <mxCell id="user" value="Usuari (màquina local)&lt;br&gt;&lt;span style=&quot;font-weight:normal&quot;&gt;~/.ssh/config&lt;br&gt;bastion.pem · private-N.pem (400)&lt;/span&gt;" style="sketch=0;outlineConnect=0;fontColor=#232F3E;fillColor=#232F3E;strokeColor=none;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=11;fontStyle=1;shape=mxgraph.aws4.user;" vertex="1" parent="1">
+          <mxGeometry x="60" y="200" width="78" height="78" as="geometry" />
+        </mxCell>
+
+        <mxCell id="globe" value="Internet" style="sketch=0;outlineConnect=0;fontColor=#232F3E;fillColor=#232F3E;strokeColor=none;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=11;fontStyle=1;shape=mxgraph.aws4.globe;" vertex="1" parent="1">
+          <mxGeometry x="200" y="200" width="78" height="78" as="geometry" />
+        </mxCell>
+
+        <mxCell id="local" value="&lt;b&gt;Fitxers generats per Terraform&lt;/b&gt;&lt;br&gt;bastion.pem, private-1..N.pem&lt;br&gt;(local_file, 0400)&lt;br&gt;ssh_config_per_connectar.txt&lt;br&gt;(templatefile + ssh_config.tpl)&lt;br&gt;&lt;br&gt;&lt;b&gt;./setup_ssh.sh&lt;/b&gt;&lt;br&gt;mou .pem a ~/.ssh, chmod 400,&lt;br&gt;afegeix ProxyJump a ~/.ssh/config&lt;br&gt;(idempotent)&lt;br&gt;&lt;br&gt;&lt;b&gt;ssh private-N&lt;/b&gt; → ProxyJump bastion" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;align=left;verticalAlign=top;spacing=8;fillColor=#F8F8F8;strokeColor=#545B64;fontColor=#232F3E;dashed=1;" vertex="1" parent="1">
+          <mxGeometry x="30" y="360" width="250" height="230" as="geometry" />
+        </mxCell>
+
+        <!-- AWS Cloud / Regió -->
+        <mxCell id="cloud" value="AWS Cloud" style="points=[[0,0],[0.25,0],[0.5,0],[0.75,0],[1,0],[1,0.25],[1,0.5],[1,0.75],[1,1],[0.75,1],[0.5,1],[0.25,1],[0,1],[0,0.75],[0,0.5],[0,0.25]];sketch=0;outlineConnect=0;gradientColor=none;html=1;whiteSpace=wrap;fontSize=12;fontStyle=1;shape=mxgraph.aws4.group;grIcon=mxgraph.aws4.group_aws_cloud;strokeColor=#232F3E;fillColor=none;verticalAlign=top;align=left;spacingLeft=30;fontColor=#232F3E;dashed=0;container=1;pointerEvents=0;collapsible=0;recursiveResize=0;" vertex="1" parent="1">
+          <mxGeometry x="320" y="40" width="1250" height="890" as="geometry" />
+        </mxCell>
+
+        <mxCell id="region" value="Regió AWS: us-east-1" style="points=[[0,0],[0.25,0],[0.5,0],[0.75,0],[1,0],[1,0.25],[1,0.5],[1,0.75],[1,1],[0.75,1],[0.5,1],[0.25,1],[0,1],[0,0.75],[0,0.5],[0,0.25]];sketch=0;outlineConnect=0;gradientColor=none;html=1;whiteSpace=wrap;fontSize=12;fontStyle=1;shape=mxgraph.aws4.group;grIcon=mxgraph.aws4.group_region;strokeColor=#00A4A6;fillColor=none;verticalAlign=top;align=left;spacingLeft=30;fontColor=#147EBA;dashed=1;container=1;pointerEvents=0;collapsible=0;recursiveResize=0;" vertex="1" parent="cloud">
+          <mxGeometry x="20" y="40" width="1210" height="830" as="geometry" />
+        </mxCell>
+
+        <mxCell id="igw" value="Internet Gateway" style="sketch=0;outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#FFFFFF;strokeColor=#232F3E;strokeWidth=2;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=11;fontStyle=1;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.internet_gateway;" vertex="1" parent="region">
+          <mxGeometry x="20" y="160" width="78" height="78" as="geometry" />
+        </mxCell>
+
+        <!-- VPC -->
+        <mxCell id="vpc" value="VPC · 10.0.0.0/16 · DNS support + DNS hostnames" style="points=[[0,0],[0.25,0],[0.5,0],[0.75,0],[1,0],[1,0.25],[1,0.5],[1,0.75],[1,1],[0.75,1],[0.5,1],[0.25,1],[0,1],[0,0.75],[0,0.5],[0,0.25]];sketch=0;outlineConnect=0;gradientColor=none;html=1;whiteSpace=wrap;fontSize=13;fontStyle=1;shape=mxgraph.aws4.group;grIcon=mxgraph.aws4.group_vpc2;strokeColor=#8C4FFF;fillColor=none;verticalAlign=top;align=left;spacingLeft=30;fontColor=#8C4FFF;dashed=0;container=1;pointerEvents=0;collapsible=0;recursiveResize=0;" vertex="1" parent="region">
+          <mxGeometry x="140" y="40" width="800" height="760" as="geometry" />
+        </mxCell>
+
+        <!-- Subxarxa pública -->
+        <mxCell id="pub" value="Subxarxa pública · 10.0.1.0/24 · us-east-1a" style="points=[[0,0],[0.25,0],[0.5,0],[0.75,0],[1,0],[1,0.25],[1,0.5],[1,0.75],[1,1],[0.75,1],[0.5,1],[0.25,1],[0,1],[0,0.75],[0,0.5],[0,0.25]];sketch=0;outlineConnect=0;gradientColor=none;html=1;whiteSpace=wrap;fontSize=11;fontStyle=1;shape=mxgraph.aws4.group;grIcon=mxgraph.aws4.group_subnet;strokeColor=#7AA116;fillColor=#F2F6E8;verticalAlign=top;align=left;spacingLeft=30;fontColor=#248814;dashed=0;container=1;pointerEvents=0;collapsible=0;recursiveResize=0;" vertex="1" parent="vpc">
+          <mxGeometry x="30" y="50" width="740" height="230" as="geometry" />
+        </mxCell>
+
+        <mxCell id="bastion" value="Bastion Host&lt;br&gt;&lt;span style=&quot;font-weight:normal&quot;&gt;t3.micro · 10.0.1.156&lt;br&gt;EIP fixa 100.50.139.18&lt;br&gt;clau: bastion&lt;/span&gt;" style="sketch=0;outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#FFFFFF;strokeColor=#232F3E;strokeWidth=2;dashed=0;verticalLabelPosition=middle;verticalAlign=middle;labelPosition=right;align=left;spacingLeft=6;html=1;fontSize=11;fontStyle=1;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.ec2;" vertex="1" parent="pub">
+          <mxGeometry x="60" y="60" width="78" height="78" as="geometry" />
+        </mxCell>
+
+        <mxCell id="sgbastion" value="Bastion SG&lt;br&gt;&lt;span style=&quot;font-weight:normal&quot;&gt;in: 22 ← allowed_ip&lt;br&gt;out: 22 → privades&lt;/span&gt;" style="sketch=0;outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#FFFFFF;strokeColor=#232F3E;strokeWidth=2;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=10;fontStyle=1;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.security_group;" vertex="1" parent="pub">
+          <mxGeometry x="330" y="70" width="56" height="56" as="geometry" />
+        </mxCell>
+
+        <mxCell id="nat" value="NAT Gateway&lt;br&gt;&lt;span style=&quot;font-weight:normal&quot;&gt;EIP 32.192.151.171&lt;/span&gt;" style="sketch=0;outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#FFFFFF;strokeColor=#232F3E;strokeWidth=2;dashed=0;verticalLabelPosition=middle;verticalAlign=middle;labelPosition=right;align=left;spacingLeft=6;html=1;fontSize=11;fontStyle=1;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.nat_gateway;" vertex="1" parent="pub">
+          <mxGeometry x="470" y="60" width="78" height="78" as="geometry" />
+        </mxCell>
+
+        <mxCell id="rtpub" value="RT pública&lt;br&gt;&lt;span style=&quot;font-weight:normal&quot;&gt;0.0.0.0/0 → IGW&lt;/span&gt;" style="sketch=0;outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#FFFFFF;strokeColor=#232F3E;strokeWidth=2;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=10;fontStyle=1;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.route_table;" vertex="1" parent="pub">
+          <mxGeometry x="660" y="70" width="56" height="56" as="geometry" />
+        </mxCell>
+
+        <!-- Taula de rutes privada -->
+        <mxCell id="rtpriv" value="RT privada&lt;br&gt;&lt;span style=&quot;font-weight:normal&quot;&gt;0.0.0.0/0 → NAT&lt;br&gt;(associada a les N privades)&lt;/span&gt;" style="sketch=0;outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#FFFFFF;strokeColor=#232F3E;strokeWidth=2;dashed=0;verticalLabelPosition=middle;verticalAlign=middle;labelPosition=right;align=left;spacingLeft=6;html=1;fontSize=10;fontStyle=1;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.route_table;" vertex="1" parent="vpc">
+          <mxGeometry x="560" y="310" width="56" height="56" as="geometry" />
+        </mxCell>
+
+        <!-- Subxarxes privades -->
+        <mxCell id="priv1" value="Privada 1 · 10.0.2.0/24 · us-east-1a" style="points=[[0,0],[0.25,0],[0.5,0],[0.75,0],[1,0],[1,0.25],[1,0.5],[1,0.75],[1,1],[0.75,1],[0.5,1],[0.25,1],[0,1],[0,0.75],[0,0.5],[0,0.25]];sketch=0;outlineConnect=0;gradientColor=none;html=1;whiteSpace=wrap;fontSize=11;fontStyle=1;shape=mxgraph.aws4.group;grIcon=mxgraph.aws4.group_subnet;strokeColor=#147EBA;fillColor=#E6F2F8;verticalAlign=top;align=left;spacingLeft=30;fontColor=#147EBA;dashed=0;container=1;pointerEvents=0;collapsible=0;recursiveResize=0;" vertex="1" parent="vpc">
+          <mxGeometry x="30" y="400" width="230" height="230" as="geometry" />
+        </mxCell>
+        <mxCell id="ec2p1" value="private-1&lt;br&gt;&lt;span style=&quot;font-weight:normal&quot;&gt;t3.micro · 10.0.2.225&lt;br&gt;sense IP pública&lt;br&gt;clau: private-1&lt;/span&gt;" style="sketch=0;outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#FFFFFF;strokeColor=#232F3E;strokeWidth=2;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=11;fontStyle=1;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.ec2;" vertex="1" parent="priv1">
+          <mxGeometry x="76" y="60" width="78" height="78" as="geometry" />
+        </mxCell>
+
+        <mxCell id="priv2" value="Privada 2 · 10.0.3.0/24 · us-east-1b" style="points=[[0,0],[0.25,0],[0.5,0],[0.75,0],[1,0],[1,0.25],[1,0.5],[1,0.75],[1,1],[0.75,1],[0.5,1],[0.25,1],[0,1],[0,0.75],[0,0.5],[0,0.25]];sketch=0;outlineConnect=0;gradientColor=none;html=1;whiteSpace=wrap;fontSize=11;fontStyle=1;shape=mxgraph.aws4.group;grIcon=mxgraph.aws4.group_subnet;strokeColor=#147EBA;fillColor=#E6F2F8;verticalAlign=top;align=left;spacingLeft=30;fontColor=#147EBA;dashed=0;container=1;pointerEvents=0;collapsible=0;recursiveResize=0;" vertex="1" parent="vpc">
+          <mxGeometry x="285" y="400" width="230" height="230" as="geometry" />
+        </mxCell>
+        <mxCell id="ec2p2" value="private-2&lt;br&gt;&lt;span style=&quot;font-weight:normal&quot;&gt;t3.micro · 10.0.3.44&lt;br&gt;sense IP pública&lt;br&gt;clau: private-2&lt;/span&gt;" style="sketch=0;outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#FFFFFF;strokeColor=#232F3E;strokeWidth=2;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=11;fontStyle=1;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.ec2;" vertex="1" parent="priv2">
+          <mxGeometry x="76" y="60" width="78" height="78" as="geometry" />
+        </mxCell>
+
+        <mxCell id="priv3" value="Privada N · 10.0.4.0/24 · us-east-1c" style="points=[[0,0],[0.25,0],[0.5,0],[0.75,0],[1,0],[1,0.25],[1,0.5],[1,0.75],[1,1],[0.75,1],[0.5,1],[0.25,1],[0,1],[0,0.75],[0,0.5],[0,0.25]];sketch=0;outlineConnect=0;gradientColor=none;html=1;whiteSpace=wrap;fontSize=11;fontStyle=1;shape=mxgraph.aws4.group;grIcon=mxgraph.aws4.group_subnet;strokeColor=#147EBA;fillColor=#E6F2F8;verticalAlign=top;align=left;spacingLeft=30;fontColor=#147EBA;dashed=1;container=1;pointerEvents=0;collapsible=0;recursiveResize=0;" vertex="1" parent="vpc">
+          <mxGeometry x="540" y="400" width="230" height="230" as="geometry" />
+        </mxCell>
+        <mxCell id="ec2p3" value="private-3 (N)&lt;br&gt;&lt;span style=&quot;font-weight:normal&quot;&gt;t3.micro · 10.0.4.231&lt;br&gt;sense IP pública&lt;br&gt;clau: private-3&lt;/span&gt;" style="sketch=0;outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#FFFFFF;strokeColor=#232F3E;strokeWidth=2;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=11;fontStyle=1;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.ec2;" vertex="1" parent="priv3">
+          <mxGeometry x="76" y="60" width="78" height="78" as="geometry" />
+        </mxCell>
+
+        <mxCell id="sgpriv" value="Private SG&lt;br&gt;&lt;span style=&quot;font-weight:normal&quot;&gt;in: 22 ← Bastion SG · 22 ← self&lt;br&gt;out: tot (via NAT)&lt;/span&gt;" style="sketch=0;outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#FFFFFF;strokeColor=#232F3E;strokeWidth=2;dashed=0;verticalLabelPosition=middle;verticalAlign=middle;labelPosition=right;align=left;spacingLeft=6;html=1;fontSize=10;fontStyle=1;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.security_group;" vertex="1" parent="vpc">
+          <mxGeometry x="30" y="660" width="56" height="56" as="geometry" />
+        </mxCell>
+
+        <mxCell id="note" value="N = private_instance_count (per defecte 2; desplegat amb 3)&lt;br&gt;CIDR = cidrsubnet(10.0.0.0/16, 8, i + 2) · AZ = names[i % length(AZs)]" style="text;html=1;align=left;verticalAlign=middle;fontSize=11;fontColor=#147EBA;fontStyle=2;" vertex="1" parent="vpc">
+          <mxGeometry x="330" y="660" width="440" height="50" as="geometry" />
+        </mxCell>
+
+        <!-- S3 -->
+        <mxCell id="s3" value="Bucket S3 privat&lt;br&gt;&lt;span style=&quot;font-weight:normal&quot;&gt;practiquescloud-pt16-keys-&amp;lt;compte&amp;gt;&lt;br&gt;public-keys/bastion.pub&lt;br&gt;public-keys/private-1..N.pub&lt;br&gt;Public Access Block&lt;br&gt;BucketOwnerEnforced&lt;/span&gt;" style="sketch=0;outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#7AA116;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=11;fontStyle=1;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.s3;" vertex="1" parent="region">
+          <mxGeometry x="1030" y="160" width="78" height="78" as="geometry" />
+        </mxCell>
+
+        <!-- Arestes -->
+        <mxCell id="e1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#545B64;strokeWidth=2;endArrow=block;endFill=1;" edge="1" parent="1" source="user" target="globe">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" value="SSH 22" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#545B64;strokeWidth=2;endArrow=block;endFill=1;fontSize=10;fontColor=#545B64;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="globe" target="igw">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" value="SSH 22 (allowed_ip/32)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#545B64;strokeWidth=2;endArrow=block;endFill=1;fontSize=10;fontColor=#545B64;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="igw" target="bastion">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="j1" value="ProxyJump" style="html=1;strokeColor=#ED7100;strokeWidth=2;dashed=1;endArrow=block;endFill=1;fontSize=10;fontColor=#ED7100;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;exitDx=0;exitDy=0;" edge="1" parent="1" source="bastion" target="ec2p1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="j2" value="" style="html=1;strokeColor=#ED7100;strokeWidth=2;dashed=1;endArrow=block;endFill=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;" edge="1" parent="1" source="bastion" target="ec2p2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="j3" value="" style="html=1;strokeColor=#ED7100;strokeWidth=2;dashed=1;endArrow=block;endFill=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;" edge="1" parent="1" source="bastion" target="ec2p3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="n1" value="sortida privades" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#7AA116;strokeWidth=2;dashed=1;endArrow=block;endFill=1;fontSize=10;fontColor=#248814;labelBackgroundColor=#FFFFFF;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="rtpriv" target="nat">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="k1" value="aws_s3_object (.pub)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#7AA116;strokeWidth=2;dashed=1;endArrow=block;endFill=1;fontSize=10;fontColor=#248814;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="local" target="s3">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="300" y="475" />
+              <mxPoint x="300" y="900" />
+              <mxPoint x="1520" y="900" />
+              <mxPoint x="1520" y="279" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

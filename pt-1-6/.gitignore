@@ -1,0 +1,8 @@
+# Pt1.6 — no pujar mai claus privades, estat ni fitxers generats
+*.pem
+*.tfstate
+*.tfstate.*
+.terraform/
+.terraform.lock.hcl
+*.tfvars
+ssh_config_per_connectar.txt
