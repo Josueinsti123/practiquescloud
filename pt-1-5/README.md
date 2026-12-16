@@ -254,12 +254,15 @@ Desplegament real a `us-east-1` amb `terraform apply -auto-approve` (compte
 
 | Nom | ID | Tipus | AZ | IP privada | IP pública |
 |---|---|---|---|---|---|
-| `practiquescloud-public-1` | `i-040a58f01d36d9e2e` | `t3.micro` | `us-east-1a` | `10.0.0.131` | `44.211.156.185` |
-| `practiquescloud-public-2` | `i-0170b1e7d915a8704` | `t3.micro` | `us-east-1b` | `10.0.1.144` | `54.226.103.38` |
-| `practiquescloud-private-1` | `i-038e8aeab158662fc` | `t3.micro` | `us-east-1a` | `10.0.2.24` | — |
-| `practiquescloud-private-2` | `i-0af80efca16e77619` | `t3.micro` | `us-east-1b` | `10.0.3.82` | — |
+| `practiquescloud-public-1` | `i-0ec92e23d541650c0` | `t3.micro` | `us-east-1a` | `10.0.0.213` | `13.220.252.78` |
+| `practiquescloud-public-2` | `i-028506ee68122b7ed` | `t3.micro` | `us-east-1b` | `10.0.1.113` | `54.87.62.243` |
+| `practiquescloud-private-1` | `i-07b9615e23fb66ea8` | `t3.micro` | `us-east-1a` | `10.0.2.16` | — |
+| `practiquescloud-private-2` | `i-0da7da11adcd357e8` | `t3.micro` | `us-east-1b` | `10.0.3.154` | — |
 
-### Captures de verificació (AWS CLI)
+### Captures de verificació
+
+> Captures **reals** de pantalla d'una finestra de PowerShell amb la meva WSL (Ubuntu),
+> on s'han executat les ordres en viu (AWS CLI i Terraform).
 
 **VPC, subxarxes, Internet Gateway i taula de rutes:**
 
@@ -276,6 +279,10 @@ Desplegament real a `us-east-1` amb `terraform apply -auto-approve` (compte
 **Bucket S3 condicional:**
 
 ![Bucket S3](assets/s3_bucket.png)
+
+**`terraform output`:**
+
+![terraform output](assets/terraform_output.png)
 
 > Nota: a AWS Academy, una política SCP bloqueja `s3:GetBucketObjectLockConfiguration`.
 > Per això `terraform plan` pot fallar en refrescar el bucket; es pot revisar amb
